@@ -1,0 +1,52 @@
+/* Layout */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #333;
+  background-color: #f4f7f6;
+}
+main { display: flex; min-height: 100vh; }
+#list {
+  flex: 2;
+  background-color: #ffffff;
+  padding: 40px;
+  overflow-y: auto;
+  border-right: 1px solid #e0e0e0;
+}
+#form { flex: 2; background-color: #f4f7f6; padding: 40px; }
+
+/* Task card */
+.task {
+  background-color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  border-left: 6px solid #007A7A; /* will be overridden inline with the task color */
+}
+.task h3 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+.task-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+.task-body div { color: #555; font-size: 0.98rem; }
+.task .meta { font-weight: 600; color: #2c3e50; }
+
+/* Form styles */
+#form .form-label { color: #2c3e50; font-weight: 600; }
+#form .form-control {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  color: #333;
+  border-radius: 6px;
+}
+#form .form-control:focus {
+  border-color: #007A7A;
+  box-shadow: 0 0 0 0.2rem rgba(0, 122, 122, 0.25);
+}

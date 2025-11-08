@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="./styles/app.css"/>
+</head>
+<body>
+  <main>
+    <!-- LIST (reads from server) -->
+    <section id="list">
+      <div class="d-flex gap-2 mb-3">
+        <button id="btnRefresh" class="btn btn-outline-primary">Load My Tasks</button>
+        <button id="btnDeleteAll" class="btn btn-outline-danger">Delete All My Tasks</button>
+      </div>
+      <div class="pending-task"><!-- tasks render here --></div>
+    </section>
+
+    <!-- FORM (sends to server) -->
+    <section id="form">
+      <h4 class="mb-3">Create Task</h4>
+      <form id="taskForm" autocomplete="off">
+        <div class="mb-3">
+          <label class="form-label" for="txtTitle">Title</label>
+          <input type="text" class="form-control" id="txtTitle" required/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="txtDescription">Description</label>
+          <textarea class="form-control" id="txtDescription" rows="3" required></textarea>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="selColor">Color</label>
+            <input type="color" class="form-control form-control-color" id="selColor" value="#007a7a"/>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label" for="selDate">Date</label>
+            <input type="datetime-local" class="form-control" id="selDate" required/>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <label class="form-label" for="selStatus">Status</label>
+            <select class="form-control" id="selStatus">
+              <option>New</option>
+              <option>In progress</option>
+              <option>Finish</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="numBudget">Budget</label>
+            <input type="number" class="form-control" id="numBudget" min="0" step="1" value="0"/>
+          </div>
+        </div>
+
+        <button id="btnSave" class="btn btn-primary mt-3" type="submit">Save</button>
+      </form>
+    </section>
+  
